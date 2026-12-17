@@ -1,0 +1,13 @@
+{
+  "name": "mitigasi-banjir-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dashboard web kustom untuk monitoring curah hujan",
+  "scripts": {
+    "dev": "node src/dev-server.js",
+    "start": "node src/dev-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

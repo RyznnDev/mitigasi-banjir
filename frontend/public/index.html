@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Mitigasi Banjir</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <p class="eyebrow">IoT Tipping Bucket Rain Gauge</p>
+          <h1>Dashboard Mitigasi Banjir</h1>
+          <p class="muted">Monitoring intensitas curah hujan (mm/jam) dan status risiko awal.</p>
+        </div>
+        <button id="refreshBtn" class="btn">Refresh</button>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Status Terkini</h2>
+          <p id="statusBadge" class="badge badge-muted">Memuat...</p>
+          <dl class="metrics">
+            <div><dt>Device</dt><dd id="deviceId">-</dd></div>
+            <div><dt>Waktu (UTC)</dt><dd id="timestamp">-</dd></div>
+            <div><dt>Intensitas</dt><dd id="intensity">-</dd></div>
+            <div><dt>Hujan Interval</dt><dd id="rainMm">-</dd></div>
+            <div><dt>Tip Count</dt><dd id="tipCount">-</dd></div>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2>Konfigurasi API</h2>
+          <p class="muted small">Nilai ini dibaca dari <code>/config.js</code> (env frontend).</p>
+          <dl class="metrics">
+            <div><dt>API Base URL</dt><dd id="apiBaseUrl">-</dd></div>
+            <div><dt>Endpoint Latest</dt><dd id="latestEndpoint">-</dd></div>
+            <div><dt>Status Koneksi</dt><dd id="connStatus">-</dd></div>
+          </dl>
+          <p class="muted small">TODO: tambah grafik historis, filter device, dan agregasi 5m/1h.</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <div class="table-head">
+          <h2>Riwayat Pembacaan Terbaru</h2>
+          <p class="muted small" id="tableMeta">-</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Device</th>
+                <th>Tip</th>
+                <th>Rain (mm)</th>
+                <th>mm/jam</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="readingsBody">
+              <tr><td colspan="6" class="muted">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
